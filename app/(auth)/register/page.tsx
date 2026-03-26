@@ -1,30 +1,37 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { supabase } from "../../../lib/supabase"
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { supabase } from "../../../lib/supabase";
 
-export default function Register() {
-  const [email, setEmail] = useState("")
-  const [password, setPassword] = useState("")
+export default function RegisterPage() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const router = useRouter();
 
   const handleSignup = async () => {
     const { error } = await supabase.auth.signUp({
       email,
       password,
-    })
+    });
 
     if (error) {
-      alert(error.message)
-    } else {
-      alert("Signup successful!")
+      alert(error.message);
+      return;
     }
-  }
+
+    alert("Signup successful!");
+
+    // 🔥 REDIRECT TO LOGIN
+    router.push("/login");
+  };
 
   return (
-    <div className="flex flex-col gap-4 p-10">
+    <div>
       <h1>Register</h1>
 
       <input
+        type="email"
         placeholder="Email"
         onChange={(e) => setEmail(e.target.value)}
       />
@@ -35,9 +42,7 @@ export default function Register() {
         onChange={(e) => setPassword(e.target.value)}
       />
 
-      <button onClick={handleSignup}>
-        Sign Up
-      </button>
+      <button onClick={handleSignup}>Sign Up</button>
     </div>
-  )
+  );
 }
